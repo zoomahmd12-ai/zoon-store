@@ -19,7 +19,7 @@ jobs:
       - name: Create Android project
         run: |
           mkdir -p app-src/app/src/main/java/com/lamsa/store app-src/app/src/main/res/drawable-nodpi
-          cp icon-512.png app-src/app/src/main/res/drawable-nodpi/icon.png
+          cp store-icon.png app-src/app/src/main/res/drawable-nodpi/icon.png
 
           cat > app-src/settings.gradle <<'EOF'
           pluginManagement { repositories { google(); mavenCentral(); gradlePluginPortal() } }
