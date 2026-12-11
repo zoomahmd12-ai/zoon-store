@@ -1,123 +1,101 @@
 name: Build APK
+
 on:
-  workflow_dispatch:
   push:
-    paths: ['.github/workflows/apk.yml']
+    branches: [ main ]
+  workflow_dispatch:
 
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
         with:
-          distribution: temurin
           java-version: '17'
-      - uses: gradle/actions/setup-gradle@v4
-        with:
-          gradle-version: '8.9'
+          distribution: 'temurin'
+
       - name: Create Android project
         run: |
-          mkdir -p app-src/app/src/main/java/com/lamsa/store app-src/app/src/main/res/drawable-nodpi
+          mkdir -p app-src/app/src/main/java/com/lamsa/art
+          mkdir -p app-src/app/src/main/res/drawable-nodpi
+          mkdir -p app-src/app/src/main/res/mipmap-xxxhdpi
+
+          # الأيقونة - هاد هو الصح، انت عندك store-icon.png
           cp store-icon.png app-src/app/src/main/res/drawable-nodpi/icon.png
+          cp store-icon.png app-src/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png
 
           cat > app-src/settings.gradle <<'EOF'
           pluginManagement { repositories { google(); mavenCentral(); gradlePluginPortal() } }
-          dependencyResolutionManagement { repositories { google(); mavenCentral() } }
+          dependencyResolutionManagement { repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS); repositories { google(); mavenCentral() } }
+          rootProject.name = "Lamsa Art"
           include ':app'
           EOF
 
+          cat > app-src/build.gradle <<'EOF'
+          plugins { id 'com.android.application' version '8.2.0' apply false }
+          EOF
+
           cat > app-src/app/build.gradle <<'EOF'
-          plugins { id 'com.android.application' version '8.7.3' }
+          plugins { id 'com.android.application' }
           android {
-              namespace 'com.lamsa.store'
-              compileSdk 35
+              namespace 'com.lamsa.art'
+              compileSdk 34
               defaultConfig {
-                  applicationId 'com.lamsa.store'
+                  applicationId "com.lamsa.art"
                   minSdk 24
                   targetSdk 34
                   versionCode 1
-                  versionName '1.0'
+                  versionName "1.0"
               }
+              buildTypes { release { minifyEnabled false } }
           }
+          dependencies { implementation 'androidx.appcompat:appcompat:1.6.1' }
           EOF
 
           cat > app-src/app/src/main/AndroidManifest.xml <<'EOF'
           <manifest xmlns:android="http://schemas.android.com/apk/res/android">
-              <uses-permission android:name="android.permission.INTERNET"/>
-              <application android:label="لمسة فن وابداع" android:icon="@drawable/icon"
-                  android:theme="@android:style/Theme.DeviceDefault.Light.NoActionBar">
-                  <activity android:name=".MainActivity" android:exported="true"
-                      android:windowSoftInputMode="adjustResize"
-                      android:configChanges="orientation|screenSize|keyboardHidden">
+              <uses-permission android:name="android.permission.INTERNET" />
+              <application android:label="Lamsa Art" android:icon="@mipmap/ic_launcher" android:theme="@android:style/Theme.Material.Light.NoActionBar">
+                  <activity android:name=".MainActivity" android:exported="true">
                       <intent-filter>
-                          <action android:name="android.intent.action.MAIN"/>
-                          <category android:name="android.intent.category.LAUNCHER"/>
+                          <action android:name="android.intent.action.MAIN" />
+                          <category android:name="android.intent.category.LAUNCHER" />
                       </intent-filter>
                   </activity>
               </application>
           </manifest>
           EOF
 
-          cat > app-src/app/src/main/java/com/lamsa/store/MainActivity.java <<'EOF'
-          package com.lamsa.store;
-
-          import android.app.Activity;
-          import android.content.Intent;
-          import android.net.Uri;
-          import android.os.Bundle;
-          import android.webkit.*;
-
-          public class MainActivity extends Activity {
-              private WebView web;
-              private ValueCallback<Uri[]> files;
-
-              @Override
-              protected void onCreate(Bundle state) {
-                  super.onCreate(state);
-                  web = new WebView(this);
-                  setContentView(web);
-                  web.getSettings().setJavaScriptEnabled(true);
-                  web.getSettings().setDomStorageEnabled(true);
-                  web.setWebViewClient(new WebViewClient() {
-                      @Override
-                      public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest r) {
-                          Uri u = r.getUrl();
-                          if ("zoomahmd12-ai.github.io".equals(u.getHost())) return false;
-                          try { startActivity(new Intent(Intent.ACTION_VIEW, u)); } catch (Exception e) {}
-                          return true;
-                      }
-                  });
-                  web.setWebChromeClient(new WebChromeClient() {
-                      @Override
-                      public boolean onShowFileChooser(WebView v, ValueCallback<Uri[]> cb, FileChooserParams p) {
-                          if (files != null) files.onReceiveValue(null);
-                          files = cb;
-                          try { startActivityForResult(p.createIntent(), 1); }
-                          catch (Exception e) { files = null; return false; }
-                          return true;
-                      }
-                  });
-                  web.loadUrl("https://zoomahmd12-ai.github.io/zoon-store/");
-              }
-
-              @Override
-              protected void onActivityResult(int req, int res, Intent data) {
-                  if (req == 1 && files != null) {
-                      files.onReceiveValue(WebChromeClient.FileChooserParams.parseResult(res, data));
-                      files = null;
-                  }
-              }
-
-              @Override
-              public void onBackPressed() {
-                  if (web.canGoBack()) web.goBack(); else super.onBackPressed();
+          cat > app-src/app/src/main/java/com/lamsa/art/MainActivity.kt <<'EOF'
+          package com.lamsa.art
+          import android.os.Bundle
+          import android.webkit.WebView
+          import android.webkit.WebViewClient
+          import androidx.appcompat.app.AppCompatActivity
+          class MainActivity : AppCompatActivity() {
+              override fun onCreate(savedInstanceState: Bundle?) {
+                  super.onCreate(savedInstanceState)
+                  val webView = WebView(this)
+                  setContentView(webView)
+                  webView.settings.javaScriptEnabled = true
+                  webView.webViewClient = WebViewClient()
+                  webView.loadUrl("https://zoomahmd12-ai.github.io/zoon-store/")
               }
           }
           EOF
-      - name: Build
-        run: cd app-src && gradle assembleDebug
-      - uses: actions/upload-artifact@v4
+
+      - name: Build with Gradle
+        run: |
+          cd app-src
+          chmod +x gradlew || true
+          gradle wrapper --gradle-version 8.6 || true
+          ./gradlew assembleDebug
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
         with:
-          name: lamsa-apk
+          name: Lamsa-Art-APK
           path: app-src/app/build/outputs/apk/debug/app-debug.apk
