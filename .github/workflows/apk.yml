@@ -9,8 +9,7 @@ jobs:
   build:
     runs-on: ubuntu-latest
     env:
-      # الصق هون «Web client ID» من Firebase: Authentication ← Sign-in method ← Google ← Web SDK configuration
-      WEB_CLIENT_ID: "PASTE_WEB_CLIENT_ID_HERE"
+      WEB_CLIENT_ID: "932699635612-kfov486f6g11p8m9234d9pnp0kf3ddm4.apps.googleusercontent.com"
     steps:
       - uses: actions/checkout@v4
 
