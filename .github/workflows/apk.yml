@@ -83,6 +83,11 @@ jobs:
           <?xml version="1.0" encoding="utf-8"?>
           <manifest xmlns:android="http://schemas.android.com/apk/res/android">
               <uses-permission android:name="android.permission.INTERNET" />
+              <uses-permission android:name="android.permission.RECORD_AUDIO" />
+              <queries>
+                  <intent><action android:name="android.speech.RecognitionService" /></intent>
+                  <intent><action android:name="android.intent.action.TTS_SERVICE" /></intent>
+              </queries>
               <application
                   android:label="لمسة فن وإبداع"
                   android:icon="@mipmap/ic_launcher"
@@ -101,19 +106,124 @@ jobs:
           cat > app-src/app/src/main/java/com/lamsa/art/MainActivity.kt <<'EOF'
           package com.lamsa.art
 
+          import android.Manifest
           import android.content.Intent
+          import android.content.pm.PackageManager
           import android.net.Uri
           import android.os.Bundle
+          import android.speech.RecognitionListener
+          import android.speech.RecognizerIntent
+          import android.speech.SpeechRecognizer
+          import android.speech.tts.TextToSpeech
+          import android.speech.tts.UtteranceProgressListener
+          import android.webkit.JavascriptInterface
           import android.webkit.ValueCallback
           import android.webkit.WebChromeClient
           import android.webkit.WebResourceRequest
           import android.webkit.WebView
           import android.webkit.WebViewClient
           import androidx.appcompat.app.AppCompatActivity
+          import androidx.core.content.ContextCompat
+          import org.json.JSONObject
+          import java.util.Locale
 
           class MainActivity : AppCompatActivity() {
               private lateinit var web: WebView
               private var files: ValueCallback<Array<Uri>>? = null
+              private var recognizer: SpeechRecognizer? = null
+              private var tts: TextToSpeech? = null
+              private var ttsReady = false
+              private var pendingLang: String? = null
+
+              private fun js(code: String) { web.post { web.evaluateJavascript(code, null) } }
+
+              inner class Bridge {
+                  @JavascriptInterface fun listen(lang: String) { runOnUiThread { startListen(lang) } }
+                  @JavascriptInterface fun stopListen() { runOnUiThread { recognizer?.stopListening() } }
+                  @JavascriptInterface fun speak(text: String, lang: String) { runOnUiThread { doSpeak(text, lang) } }
+                  @JavascriptInterface fun stopSpeak() { runOnUiThread { tts?.stop() } }
+              }
+
+              private fun startListen(lang: String) {
+                  if (ContextCompat.checkSelfPermission(this, Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED) {
+                      pendingLang = lang
+                      requestPermissions(arrayOf(Manifest.permission.RECORD_AUDIO), 2)   // بيطلع طلب «سماح» من النظام
+                      return
+                  }
+                  beginRecognition(lang)
+              }
+
+              override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, grantResults: IntArray) {
+                  super.onRequestPermissionsResult(requestCode, permissions, grantResults)
+                  if (requestCode == 2) {
+                      val ok = grantResults.isNotEmpty() && grantResults[0] == PackageManager.PERMISSION_GRANTED
+                      val lang = pendingLang ?: "ar-SY"
+                      pendingLang = null
+                      if (ok) beginRecognition(lang) else js("window.__aiSpeechError && window.__aiSpeechError('not-allowed')")
+                  }
+              }
+
+              private fun beginRecognition(lang: String) {
+                  if (!SpeechRecognizer.isRecognitionAvailable(this)) {
+                      js("window.__aiSpeechError && window.__aiSpeechError('unavailable')")
+                      return
+                  }
+                  recognizer?.destroy()
+                  val r = SpeechRecognizer.createSpeechRecognizer(this)
+                  recognizer = r
+                  r.setRecognitionListener(object : RecognitionListener {
+                      override fun onReadyForSpeech(p: Bundle?) { js("window.__aiSpeechState && window.__aiSpeechState(true)") }
+                      override fun onBeginningOfSpeech() {}
+                      override fun onRmsChanged(v: Float) {}
+                      override fun onBufferReceived(b: ByteArray?) {}
+                      override fun onEndOfSpeech() {}
+                      override fun onEvent(t: Int, b: Bundle?) {}
+                      override fun onPartialResults(b: Bundle?) {
+                          val t = b?.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION)?.firstOrNull() ?: return
+                          js("window.__aiSpeechPartial && window.__aiSpeechPartial(" + JSONObject.quote(t) + ")")
+                      }
+                      override fun onResults(b: Bundle?) {
+                          val t = b?.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION)?.firstOrNull() ?: ""
+                          js("window.__aiSpeechResult && window.__aiSpeechResult(" + JSONObject.quote(t) + ")")
+                      }
+                      override fun onError(e: Int) {
+                          val c = when (e) {
+                              SpeechRecognizer.ERROR_NO_MATCH, SpeechRecognizer.ERROR_SPEECH_TIMEOUT -> "no-speech"
+                              SpeechRecognizer.ERROR_INSUFFICIENT_PERMISSIONS -> "not-allowed"
+                              SpeechRecognizer.ERROR_NETWORK, SpeechRecognizer.ERROR_NETWORK_TIMEOUT -> "network"
+                              SpeechRecognizer.ERROR_AUDIO -> "audio-capture"
+                              SpeechRecognizer.ERROR_CLIENT -> "aborted"
+                              SpeechRecognizer.ERROR_RECOGNIZER_BUSY -> "busy"
+                              else -> "error"
+                          }
+                          js("window.__aiSpeechError && window.__aiSpeechError('" + c + "')")
+                      }
+                  })
+                  val i = Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH)
+                  i.putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
+                  i.putExtra(RecognizerIntent.EXTRA_LANGUAGE, lang)
+                  i.putExtra(RecognizerIntent.EXTRA_PARTIAL_RESULTS, true)
+                  i.putExtra(RecognizerIntent.EXTRA_CALLING_PACKAGE, packageName)
+                  r.startListening(i)
+              }
+
+              private fun doSpeak(text: String, lang: String) {
+                  val t = tts
+                  if (t == null || !ttsReady) { js("window.__aiTtsError && window.__aiTtsError('error')"); return }
+                  val res = t.setLanguage(Locale.forLanguageTag(lang))
+                  if (res == TextToSpeech.LANG_MISSING_DATA || res == TextToSpeech.LANG_NOT_SUPPORTED) {
+                      js("window.__aiTtsError && window.__aiTtsError('no-voice')")
+                      return
+                  }
+                  t.setSpeechRate(0.9f)
+                  t.setOnUtteranceProgressListener(object : UtteranceProgressListener() {
+                      override fun onStart(id: String?) {}
+                      override fun onDone(id: String?) { js("window.__aiTtsDone && window.__aiTtsDone()") }
+                      @Deprecated("Deprecated in Java")
+                      override fun onError(id: String?) { js("window.__aiTtsDone && window.__aiTtsDone()") }
+                  })
+                  t.speak(text.take(3500), TextToSpeech.QUEUE_FLUSH, null, "ai")
+              }
 
               override fun onCreate(savedInstanceState: Bundle?) {
                   super.onCreate(savedInstanceState)
@@ -121,6 +231,8 @@ jobs:
                   setContentView(web)
                   web.settings.javaScriptEnabled = true
                   web.settings.domStorageEnabled = true
+                  web.addJavascriptInterface(Bridge(), "AndroidApp")
+                  tts = TextToSpeech(this) { st -> ttsReady = (st == TextToSpeech.SUCCESS) }
 
                   web.webViewClient = object : WebViewClient() {
                       override fun shouldOverrideUrlLoading(v: WebView, r: WebResourceRequest): Boolean {
@@ -161,6 +273,12 @@ jobs:
                   }
               }
 
+              override fun onDestroy() {
+                  recognizer?.destroy()
+                  tts?.shutdown()
+                  super.onDestroy()
+              }
+
               @Deprecated("Deprecated in Java")
               override fun onBackPressed() {
                   if (web.canGoBack()) web.goBack() else super.onBackPressed()
@@ -175,3 +293,4 @@ jobs:
         with:
           name: zoon-store-apk
           path: app-src/app/build/outputs/apk/debug/*.apk
+          
