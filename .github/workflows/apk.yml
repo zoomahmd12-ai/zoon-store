@@ -8,6 +8,9 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+    env:
+      # الصق هون «Web client ID» من Firebase: Authentication ← Sign-in method ← Google ← Web SDK configuration
+      WEB_CLIENT_ID: "PASTE_WEB_CLIENT_ID_HERE"
     steps:
       - uses: actions/checkout@v4
 
@@ -28,6 +31,9 @@ jobs:
 
           cp icon-512.png app-src/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png
           cp icon-512.png app-src/app/src/main/res/mipmap-xhdpi/ic_launcher.png
+
+          # مفتاح توقيع ثابت: بيخلّي الـ SHA-1 نفسو بكل بناء
+          echo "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" | base64 -d > app-src/zoon.keystore
 
           cat > app-src/settings.gradle <<'EOF'
           pluginManagement {
@@ -68,6 +74,14 @@ jobs:
                   versionCode 1
                   versionName '1.0'
               }
+              signingConfigs {
+                  debug {
+                      storeFile file('../zoon.keystore')
+                      storePassword 'zoonstore2026'
+                      keyAlias 'zoon'
+                      keyPassword 'zoonstore2026'
+                  }
+              }
               compileOptions {
                   sourceCompatibility JavaVersion.VERSION_17
                   targetCompatibility JavaVersion.VERSION_17
@@ -76,6 +90,9 @@ jobs:
           }
           dependencies {
               implementation 'androidx.appcompat:appcompat:1.6.1'
+              implementation 'androidx.credentials:credentials:1.2.2'
+              implementation 'androidx.credentials:credentials-play-services-auth:1.2.2'
+              implementation 'com.google.android.libraries.identity.googleid:googleid:1.1.1'
           }
           EOF
 
@@ -111,6 +128,7 @@ jobs:
           import android.content.pm.PackageManager
           import android.net.Uri
           import android.os.Bundle
+          import android.os.CancellationSignal
           import android.speech.RecognitionListener
           import android.speech.RecognizerIntent
           import android.speech.SpeechRecognizer
@@ -124,6 +142,16 @@ jobs:
           import android.webkit.WebViewClient
           import androidx.appcompat.app.AppCompatActivity
           import androidx.core.content.ContextCompat
+          import androidx.credentials.CredentialManager
+          import androidx.credentials.CredentialManagerCallback
+          import androidx.credentials.CustomCredential
+          import androidx.credentials.GetCredentialRequest
+          import androidx.credentials.GetCredentialResponse
+          import androidx.credentials.exceptions.GetCredentialCancellationException
+          import androidx.credentials.exceptions.GetCredentialException
+          import com.google.android.libraries.identity.googleid.GetSignInWithGoogleOption
+          import com.google.android.libraries.identity.googleid.GoogleIdTokenCredential
+          import com.google.android.libraries.identity.googleid.GoogleIdTokenParsingException
           import org.json.JSONObject
           import java.util.Locale
 
@@ -142,6 +170,33 @@ jobs:
                   @JavascriptInterface fun stopListen() { runOnUiThread { recognizer?.stopListening() } }
                   @JavascriptInterface fun speak(text: String, lang: String) { runOnUiThread { doSpeak(text, lang) } }
                   @JavascriptInterface fun stopSpeak() { runOnUiThread { tts?.stop() } }
+                  @JavascriptInterface fun googleSignIn() { runOnUiThread { startGoogle() } }
+              }
+
+              private fun startGoogle() {
+                  val option = GetSignInWithGoogleOption.Builder("__WEB_CLIENT_ID__").build()
+                  val req = GetCredentialRequest.Builder().addCredentialOption(option).build()
+                  CredentialManager.create(this).getCredentialAsync(
+                      this, req, CancellationSignal(), ContextCompat.getMainExecutor(this),
+                      object : CredentialManagerCallback<GetCredentialResponse, GetCredentialException> {
+                          override fun onResult(result: GetCredentialResponse) {
+                              val c = result.credential
+                              if (c is CustomCredential && c.type == GoogleIdTokenCredential.TYPE_GOOGLE_ID_TOKEN_CREDENTIAL) {
+                                  try {
+                                      val t = GoogleIdTokenCredential.createFrom(c.data).idToken
+                                      js("window.__nativeGoogle && window.__nativeGoogle(" + JSONObject.quote(t) + ")")
+                                  } catch (e: GoogleIdTokenParsingException) {
+                                      js("window.__nativeGoogleError && window.__nativeGoogleError('parse')")
+                                  }
+                              } else {
+                                  js("window.__nativeGoogleError && window.__nativeGoogleError('type')")
+                              }
+                          }
+                          override fun onError(e: GetCredentialException) {
+                              val code = if (e is GetCredentialCancellationException) "cancelled" else "failed"
+                              js("window.__nativeGoogleError && window.__nativeGoogleError('" + code + "')")
+                          }
+                      })
               }
 
               private fun startListen(lang: String) {
@@ -286,11 +341,15 @@ jobs:
           }
           EOF
 
+          sed -i "s|__WEB_CLIENT_ID__|${WEB_CLIENT_ID}|" app-src/app/src/main/java/com/lamsa/art/MainActivity.kt
+
       - name: Build with Gradle
         run: cd app-src && gradle assembleDebug --no-daemon
+
+      - name: Print SHA-1
+        run: keytool -list -v -keystore app-src/zoon.keystore -storepass zoonstore2026 | grep -E "SHA1|SHA256"
 
       - uses: actions/upload-artifact@v4
         with:
           name: zoon-store-apk
           path: app-src/app/build/outputs/apk/debug/*.apk
-          
