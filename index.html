@@ -4,18 +4,19 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noai, noimageai">
-<title>لمسة فن وابداع | Lamsa Art - متجر ورود وصمديات وهدايا</title>
+<title>لمسة فن وإبداع | متجر ورود وصمديات وهدايا</title>
+<meta name="application-name" content="لمسة فن وإبداع">
 <meta name="description" content="لمسة فن وابداع (Lamsa Art): متجر لبيع الورود والصمديات والهدايا. اطلب باقتك الآن.">
 <link rel="canonical" href="https://zoomahmd12-ai.github.io/zoon-store/">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="لمسة فن وابداع">
-<meta property="og:title" content="لمسة فن وابداع | Lamsa Art">
+<meta property="og:site_name" content="لمسة فن وإبداع">
+<meta property="og:title" content="لمسة فن وإبداع">
 <meta property="og:description" content="متجر ورود وصمديات وهدايا بلمسة خاصة.">
 <meta property="og:image" content="https://zoomahmd12-ai.github.io/zoon-store/icon-512.png?v=2">
 <meta property="og:url" content="https://zoomahmd12-ai.github.io/zoon-store/">
 <meta name="twitter:card" content="summary">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Store","name":"لمسة فن وابداع","alternateName":["Lamsa Art","لمسة فن وإبداع"],"url":"https://zoomahmd12-ai.github.io/zoon-store/","logo":"https://zoomahmd12-ai.github.io/zoon-store/icon-512.png"}
+{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://zoomahmd12-ai.github.io/zoon-store/#website","name":"لمسة فن وإبداع","alternateName":["لمسة فن وابداع","Lamsa Art"],"url":"https://zoomahmd12-ai.github.io/zoon-store/","inLanguage":"ar"},{"@type":"Store","name":"لمسة فن وإبداع","url":"https://zoomahmd12-ai.github.io/zoon-store/","logo":"https://zoomahmd12-ai.github.io/zoon-store/icon-512.png"}]}
 </script>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#FFC0CB">
@@ -328,6 +329,17 @@ body.adm .aifab, body.adm .aibox{display:none!important}
 /* ---------- عيون زر المساعد تنغمض عند كتابة كلمة السر ---------- */
 .aifab .aieyes{transition:transform .2s ease}
 .aifab.shut .aieyes{animation:none;transform:scaleY(.1)}
+
+/* ---------- تعديلات: أيقونة القائمة، إخفاء الطلب، شريط الإشعار ---------- */
+.menu-btn.avatar{width:40px;height:40px;padding:0;border-radius:50%;overflow:hidden;display:flex;align-items:center;justify-content:center;background:#FFE3EA;border:2px solid var(--gold);}
+.menu-btn.avatar img{width:100%;height:100%;object-fit:cover;display:block;}
+.ord{position:relative;}
+.ordx{position:absolute;top:5px;left:8px;width:22px;height:22px;border-radius:50%;border:1px solid var(--line);background:#fff;color:#999;font-size:12px;line-height:1;display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer;}
+.devsig .devcopy{font-size:10px;color:#B5B5B5;margin-top:3px;}
+#nBanner{position:fixed;top:10px;left:50%;transform:translateX(-50%) translateY(-160%);width:min(92%,420px);background:#fff;border:1px solid var(--gold);border-right:4px solid var(--rose);border-radius:14px;padding:10px 14px;box-shadow:0 8px 24px rgba(216,107,138,.35);z-index:1200;transition:transform .35s;cursor:pointer;text-align:right;}
+#nBanner.show{transform:translateX(-50%) translateY(0);}
+#nBanner b{display:block;color:var(--rose);font-size:14px;margin-bottom:2px;}
+#nBanner span{font-size:13px;color:var(--txt);}
 </style>
 </head>
 <body>
@@ -366,7 +378,7 @@ body.adm .aifab, body.adm .aibox{display:none!important}
 <div class="header" id="mainHeader" style="display:none;">
   <div class="logo">لمسة فن وابداع</div>
   <div class="hdr-end">
-    <button class="menu-btn" data-act="menu" data-id="1">☰</button>
+    <button class="menu-btn avatar" id="menuAvatar" data-act="menu" data-id="1" aria-label="القائمة"><img src="icon-192.png" alt=""></button>
   </div>
 </div>
 
@@ -387,6 +399,7 @@ body.adm .aifab, body.adm .aibox{display:none!important}
   <div class="devsig">
     <button class="devbtn" data-act="devmenu" aria-label="AHMED"><img src="23215.jpg" alt="AHMED" width="30" height="30"></button>
     <div class="devline">تصميم وبرمجة <b data-act="devmenu">AHMED</b></div>
+    <div class="devcopy">© 2026 جميع الحقوق محفوظة</div>
     <div class="devmenu" id="devMenu">
       <a href="https://wa.me/963985122937" target="_blank" rel="noopener">واتساب</a>
       <a href="https://t.me/ZOON_11" target="_blank" rel="noopener">تيليجرام</a>
@@ -521,6 +534,7 @@ body.adm .aifab, body.adm .aibox{display:none!important}
 </div>
 <button class="wafab" id="waFab" data-act="social" data-id="whatsapp" aria-label="تواصل عبر واتساب"><svg viewBox="0 0 32 32" fill="#fff" aria-hidden="true"><path d="M16 3C9 3 3.4 8.5 3.4 15.4c0 2.4.7 4.6 1.9 6.5L3.5 28.5l6.8-1.8c1.8 1 3.8 1.5 5.7 1.5 7 0 12.6-5.5 12.6-12.4S23 3 16 3zm0 22.4c-1.8 0-3.5-.5-5-1.4l-.4-.2-4 1 1.1-3.9-.3-.4a10 10 0 0 1-1.5-5.3C5.9 9.8 10.4 5.4 16 5.4s10.1 4.4 10.1 10-4.5 10-10.1 10zm5.6-7.4c-.3-.2-1.8-.9-2.1-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a8.2 8.2 0 0 1-4-3.5c-.3-.5.3-.5.9-1.6.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.7 3.7 0 0 0-1.1 2.7c0 1.6 1.2 3.2 1.3 3.4s2.3 3.6 5.700 5c2.100.9 2.900 1 3.900.8.600-.1 1.800-.7 2.100-1.500s.3-1.400.2-1.500-.3-.2-.6-.4z"/></svg></button>
 <div id="toast" class="toast"></div>
+<div id="nBanner" data-act="nbanner"></div>
 <div id="modalBox" class="modal"></div>
 
 <!-- مكتبات Firebase (نسخة compat: سكربتات عادية، فلو انحجبت ما بتخرب باقي الصفحة) -->
@@ -649,6 +663,7 @@ function openModal(html){ $('modalBox').innerHTML = html; $('modalBox').classLis
 function closeModal(){ $('modalBox').classList.remove('show'); $('modalBox').classList.remove('sheetmode'); $('modalBox').dataset.pop = ''; }
 function frozenGuard(){ if(ME && ME.frozen){ toast('⛔ حسابك مجمّد، تواصل مع الإدارة', 5000); return true; } return false; }
 function updateHeader(){
+  updateMenuAvatar();
   $('mainHeader').style.display = ME ? 'flex' : 'none';
   $('bottomNav').style.display = ME ? 'flex' : 'none';
   $('curLabel').textContent = CURSEL;
@@ -665,7 +680,7 @@ function rerender(){
   else if(p === 'game' && currentCat) loadAddons(currentCat);
 }
 function nav(p){
-  toggleMenu(false); closeModal();
+  toggleMenu(false); if(!window.__zact) closeModal();
   if(p === 'home') currentSection = null;
   if(!ME && p !== 'login' && p !== 'register'){ showPage('login'); return; }
   if(p === 'admin'){ openAdminGate(); return; }
@@ -722,13 +737,13 @@ function listenUser(user){
     ME = d.data({ serverTimestamps: 'estimate' }); ME.uid = user.uid;
     if(user.email && ME.email !== user.email && !isGoogleUser(user)){ db.collection('users').doc(user.uid).update({ email: user.email }).catch(function(){}); }
     updateHeader();
-    if(first){ first = false; afterLogin(); showWelcomeBack(); }
+    if(first){ first = false; afterLogin(); showWelcomeBack(); startUserWatch(); askNotifPerm(); syncPushToken(); setTimeout(syncPushToken, 5000); }
   }, function(err){ console.error(err); toast('❌ تعذر قراءة بيانات الحساب (راجع قواعد Firestore)', 5000); });
 }
 if(auth){
   auth.onAuthStateChanged(function(user){
     if(unsubUser){ unsubUser(); unsubUser = null; }
-    stopOrderWatch();
+    stopOrderWatch(); stopUserWatch();
     ME = null; isAdmin = false;
     if(!user){ endGoogleComplete(); updateHeader(); showPage('login'); if(window.ZoonSplash) ZoonSplash.done(null); return; }
     db.collection('admins').doc(user.uid).get().then(function(d){ isAdmin = d.exists; }, function(){ isAdmin = false; })
@@ -931,7 +946,7 @@ function pfOpen(keep){
     (av ? '<button class="btn btn-danger btn-sm" data-act="pfphotodel">✖ حذف الصورة</button>' : '') + '</div>' +
     '<div class="form-group" style="text-align:right;"><label>الاسم</label><input type="text" id="pfName" maxlength="60" value="' + esc(PF.name) + '"></div>' +
     '<div class="form-group" style="text-align:right;"><label>رقم الهاتف</label><div class="ccrow"><button type="button" class="ccbtn" data-act="pfcc">' + (PF.cc ? ccFlag(PF.cc.iso) + ' +' + PF.cc.code : 'اختر الدولة ▾') + '</button><input type="tel" id="pfPhone" inputmode="numeric" placeholder="رقم واتساب (بدون الصفر)" value="' + esc(PF.n) + '"></div></div>' +
-'<div class="form-group" style="text-align:right;"><label>الايميل</label><div style="direction:ltr;text-align:left;font-size:14px;padding:4px 2px 8px;word-break:break-all;">' + esc(ME.email || '') + '</div>' + (isGoogleUser(auth && auth.currentUser) ? '' : '<button type="button" class="btn btn-outline btn-sm" data-act="pfemail">✉️ تغيير الايميل</button>') + '</div>' +
+'<div class="form-group" style="text-align:right;"><label>الايميل</label><div style="direction:ltr;text-align:left;font-size:14px;padding:4px 2px 8px;word-break:break-all;">' + esc(ME.email || '') + '</div>' + (isGoogleUser(auth && auth.currentUser) ? '' : '<button type="button" class="btn btn-outline btn-sm" data-act="pfemail">✉️ تغيير الايميل</button> <button type="button" class="btn btn-outline btn-sm" data-act="pfpass">🔑 تغيير كلمة المرور</button>') + '</div>' +
     '<button class="btn" style="margin-top:6px;" data-act="pfsave">حفظ</button>' +
     '<button class="btn btn-outline" style="margin-top:8px;" data-act="closemodal">إغلاق</button></div>');
 }
@@ -946,33 +961,6 @@ function pfSave(){
   var phone = phoneCheck(raw, PF.cc); if(phone === false) return;
   db.collection('users').doc(auth.currentUser.uid).update({ name: name, phone: phone, photo: PF.photo || '' })
     .then(function(){ closeModal(); toast('✅ تم حفظ التعديلات'); })
-    .catch(function(e){ console.error(e); toast(authMsg(e), 6000); });
-}
-
-/* ===== تغيير الايميل: بيتغيّر فقط بعد ما يضغط الزبون رابط التحقق اللي بيوصل للايميل الجديد ===== */
-function pfEmailOpen(){
-  pfSync();
-  openModal('<div class="modal-content"><h3>✉️ تغيير الايميل</h3>' +
-    '<div class="small" style="line-height:1.8;margin-bottom:12px;">اكتب الايميل الجديد وكلمة سرك الحالية، وبنبعت رابط تحقق للايميل الجديد. ما بيتغيّر ايميلك إلا بعد ما تضغط الرابط.</div>' +
-    '<div class="form-group"><input class="inp" id="pfNewEmail" type="email" autocomplete="email" style="direction:ltr;" placeholder="الايميل الجديد"></div>' +
-    '<div class="form-group"><input class="inp" id="pfCurPass" type="password" autocomplete="current-password" style="direction:ltr;" placeholder="كلمة السر الحالية"></div>' +
-    '<button class="btn" data-act="pfemailsend">إرسال رابط التحقق</button>' +
-    '<button class="btn btn-outline" style="margin-top:6px;" data-act="pfemailback">رجوع</button></div>');
-}
-function pfEmailSend(){
-  if(needFb() || !auth.currentUser) return;
-  var u = auth.currentUser, ne = val('pfNewEmail').toLowerCase(), pw = $('pfCurPass') ? $('pfCurPass').value : '';
-  if(!/^\S+@\S+\.\S+$/.test(ne)) return toast('اكتب ايميل صحيح');
-  if(ne === String(u.email || '').toLowerCase()) return toast('هاد نفس ايميلك الحالي');
-  if(!pw) return toast('اكتب كلمة السر الحالية');
-  toast('جاري الإرسال...');
-  u.reauthenticateWithCredential(firebase.auth.EmailAuthProvider.credential(u.email, pw))
-    .then(function(){ return u.verifyBeforeUpdateEmail(ne); })
-    .then(function(){
-      openModal('<div class="modal-content" style="text-align:center;"><h3>📩 تم إرسال رابط التحقق</h3>' +
-        '<div class="small" style="line-height:1.9;margin:10px 0;">بعتنا رابط تحقق على <b style="direction:ltr;display:inline-block;">' + esc(ne) + '</b><br>افتح الايميل واضغط الرابط حتى يتأكد التغيير. بعدها سجّل دخول بالايميل الجديد.<br>إذا ما لقيته شوف مجلد الرسائل المزعجة (Spam).</div>' +
-        '<button class="btn" data-act="closemodal">تمام</button></div>');
-    })
     .catch(function(e){ console.error(e); toast(authMsg(e), 6000); });
 }
 
@@ -1119,7 +1107,7 @@ var ID_TYPES = {
   phone: { short: 'هاتف',   ph: 'رقم الهاتف (مع رمز الدولة)', mode: 'tel',  name: 'رقم هاتف' },
   user:  { short: 'يوزر',   ph: 'اسم المستخدم (يوزر)',        mode: 'text', name: 'يوزر' }
 };
-function idInfo(a){ return ID_TYPES[a && a.idType] || ID_TYPES.id; }
+function idInfo(a){ return ID_TYPES.phone; }
 function openOrderModal(addonId){
   if(!ME || frozenGuard()) return;
   var last = 0; try { last = parseInt(localStorage.getItem(LKEY) || '0', 10) || 0; } catch(e){}
@@ -1131,7 +1119,7 @@ function openOrderModal(addonId){
     noteHtml(a.note, a.noteColor) +
     (qty ? '<div class="small" style="margin-bottom:6px;">كل ' + fmt(100) + ' = ' + esc(a.perUsd) + ' ' + esc(a.unit || 'وحدة') + '</div><input type="number" inputmode="numeric" class="pin" id="qtyIn" data-addon="' + esc(addonId) + '" placeholder="اكتب الكمية (' + esc(a.min || 1) + ' - ' + esc(a.max || 1000000) + ' ' + esc(a.unit || 'وحدة') + ')">' : '') +
     '<div class="fld"><small>الإجمالي</small><b id="sheetTotal">' + (qty ? '—' : fmt(a.price)) + '</b></div>' +
-    '<input type="' + (ii.mode === 'tel' ? 'tel' : 'text') + '" inputmode="' + ii.mode + '" class="pin" id="playerId" placeholder="' + esc(ii.ph) + '" maxlength="60" autocomplete="off">' +
+    '<div class="small" style="margin:6px 0;">📱 رقم الهاتف اللي بنتواصل معك عليه (فيك تغيّره):</div><input type="tel" inputmode="tel" class="pin" id="playerId" value="' + esc(ME.phone ? '+' + String(ME.phone).replace(/[^0-9]/g, '') : '') + '" placeholder="رقم الهاتف مع رمز الدولة" maxlength="25" autocomplete="tel" style="direction:ltr;">' +
     '<div class="sheet-btns"><button class="btn" data-act="confirm" data-id="' + esc(addonId) + '">شراء</button>' +
     '<button class="btn-cancel" data-act="closemodal">إلغاء</button></div></div>');
   $('modalBox').classList.add('sheetmode');
@@ -1219,7 +1207,7 @@ function drawOrders(){
     }).join('') + '</div><div class="totalpill">إجمالي المشتريات: ' + fmt(total) + '</div>' +
     (list.map(function(o){
       var st = ST[o.status] ? o.status : 'pending';
-      return '<div class="ord"><div class="l">' + fmt(o.price) + '</div><div class="m"><div class="st ' + st + '">' + ORD_ICON[st] + ' ' + ST[st] + '</div>' + fmtDate(o.date) + '</div>' +
+      return '<div class="ord">' + ((st === 'delivered' || st === 'rejected') ? '<button type="button" class="ordx" data-act="orddel" data-id="' + esc(o.id) + '" aria-label="إخفاء">✕</button>' : '') + '<div class="l">' + fmt(o.price) + '</div><div class="m"><div class="st ' + st + '">' + ORD_ICON[st] + ' ' + ST[st] + '</div>' + fmtDate(o.date) + '</div>' +
         '<div class="r"><b>' + (o.qty ? esc(o.qty) + ' × ' : '') + esc(o.addonName) + '</b><span>' + esc(idInfo(byId(D.addons, o.addonId)).short) + ': ' + esc(o.playerId) + '</span>' +
         (st === 'rejected' && o.reason ? '<div class="reason">السبب: ' + esc(o.reason) + '</div>' : '') +
         '<div class="small" style="direction:ltr;text-align:right;">#' + esc(o.id) + '</div><button class="btn btn-outline btn-sm" style="margin-top:6px;" data-act="invoice" data-id="' + esc(o.id) + '">🧾 فاتورة</button></div></div>';
@@ -1228,7 +1216,7 @@ function drawOrders(){
 function renderOrders(){
   var box = $('ordersList'); if(!ME) return;
   box.innerHTML = '<div class="empty">⏳</div>';
-  fetchMyOrders().then(function(list){ myOrders = list; drawOrders(); })
+  fetchMyOrders().then(function(list){ var hid = hiddenOrders(); myOrders = list.filter(function(o){ return !o.userHidden && hid.indexOf(o.id) < 0; }); drawOrders(); })
     .catch(function(e){ console.error(e); box.innerHTML = '<div class="empty">تعذر تحميل الطلبات</div>'; });
 }
 var myDeps = [], DST = { pending: 'قيد المراجعة', approved: 'تمت الإضافة', rejected: 'مرفوضة' };
@@ -1281,8 +1269,8 @@ function renderOffers(){
 }
 function admOffers(){
   var h = '<div class="box"><h4>➕ إضافة عرض جديد</h4>' +
-    lab('اسم العرض') + '<input class="inp" id="ofName" maxlength="80" placeholder="مثلاً: باقة ورد الحب">' +
-    '<div class="row" style="margin-top:8px;"><div>' + lab('السعر القديم ($)') + '<input class="inp" id="ofOld" type="number" step="0.01" min="0" inputmode="decimal"></div><div>' + lab('السعر الجديد ($)') + '<input class="inp" id="ofNew" type="number" step="0.01" min="0" inputmode="decimal"></div></div>' +
+    lab('اسم العرض') + '<input class="inp" id="ofName" maxlength="80" placeholder="مثلاً: باقة ورد الحب">' + lab('عملة الأسعار') + curSelHtml('ofCur', '#ofOld,#ofNew') +
+    '<div class="row" style="margin-top:8px;"><div>' + lab('السعر القديم') + '<input class="inp" id="ofOld" type="number" step="0.01" min="0" inputmode="decimal"></div><div>' + lab('السعر الجديد') + '<input class="inp" id="ofNew" type="number" step="0.01" min="0" inputmode="decimal"></div></div>' +
     lab('تاريخ انتهاء العرض (فاضي = بدون انتهاء)') + '<input class="inp" id="ofEnd" type="date">' +
     lab('صورة العرض') + imgField('ofImg', '', 600) +
     '<button class="btn" data-act="addoffer">إضافة العرض</button></div>' +
@@ -1336,7 +1324,7 @@ function renderFooter(){
   var f = $('siteFooter'); if(!f) return;
   var ic = [['facebook', '📘 فيسبوك'], ['instagram', '📸 انستغرام'], ['tiktok', '🎵 تيك توك'], ['myUrl', '🌐 موقعنا']], a = '';
   ic.forEach(function(x){ var l = safeUrl(SITE[x[0]]); if(l) a += '<a href="' + esc(l) + '" target="_blank" rel="noopener">' + x[1] + '</a>'; });
-  f.innerHTML = (a ? '<div class="fsoc">' + a + '</div>' : '') + '<div class="fcopy">© 2026 لمسة فن وابداع - Lamsa Art. جميع الحقوق محفوظة. يمنع النسخ بدون إذن.</div>';
+  f.innerHTML = '';
 }
 function contactMsg(){
   if(!ME) return 'مرحبا لمسة فن وابداع 👋';
@@ -1363,6 +1351,7 @@ function notify(type, id){
   }).catch(function(e){ console.error(e); });
 }
 function maybePopup(){
+  if(window.__zact) return;
   if(!SITE.popupOn || !(SITE.popupTitle || SITE.popupText)) return;
   try { if(sessionStorage.getItem('zoon_pop')) return; sessionStorage.setItem('zoon_pop', '1'); } catch(e){}
   showPopup();
@@ -1713,7 +1702,7 @@ function admCatalog(){
           ads.map(function(a){
             var qty = a.kind === 'qty';
             return '<div class="row small ' + (isOn(a) ? '' : 'off') + '" style="margin-top:8px;">' + thumb(a.img) + '<span>• ' + esc(a.name) + ' — ' + (qty ? 'كل 1$ = ' + esc(a.perUsd) + ' ' + esc(a.unit || 'وحدة') : usd(a.price)) +
-              (a.server ? ' <span class="tag">🌐 ' + esc(a.server) + '</span>' : '') + ' <i style="color:var(--gold2);font-style:normal;">[' + esc(idInfo(a).name) + ']</i>' + (isOn(a) ? '' : ' <b>(موقوف)</b>') +
+              (a.server ? ' <span class="tag">🌐 ' + esc(a.server) + '</span>' : '') + (isOn(a) ? '' : ' <b>(موقوف)</b>') +
               (a.note ? '<br><span style="color:var(--mut);">📌 ' + esc(a.note) + '</span>' : '') + '</span>' + btns('addon', a) + '</div>';
           }).join('') + '</div>';
       }).join('') + '</div>';
@@ -1725,8 +1714,8 @@ function admCatalog(){
     '<div class="box"><h4>➕ إضافة باقة</h4><div class="row"><select class="inp" id="aaCat">' + cOpts + '</select></div><div class="row"><input class="inp" id="aaName" placeholder="اسم الباقة"></div>' +
     '<div class="row"><select class="inp" id="aaKind"><option value="fixed">نوع الباقة: سعر ثابت</option><option value="qty">نوع الباقة: بالعدّاد (الزبون بيكتب الكمية)</option></select></div>' +
     '<div id="aaQtyBox" style="display:none;"><div class="row"><input class="inp" id="aaMin" type="number" min="1" placeholder="أقل كمية"><input class="inp" id="aaMax" type="number" min="1" placeholder="أكبر كمية"></div><div class="row"><input class="inp" id="aaUnit" maxlength="20" placeholder="اسم الوحدة (قطعة، عملة، نقطة...)"></div></div>' +
-    '<div id="aaPrices"></div>' +
-    '<div class="row"><select class="inp" id="aaIdType">' + ID_OPTS + '</select></div><div class="row"><input class="inp" id="aaNote" maxlength="200" placeholder="ملاحظة عالمنتج (اختياري) — بتظهر للزبون قبل الشراء"></div>' + lab('لون الملاحظة') + '<input type="color" id="aaNoteColor" value="' + '#f5d76e' + '" style="width:70px;height:42px;padding:2px;background:#0a0a0a;border:1px solid #333;border-radius:10px;">' + imgField('aaImg', '', 240) +
+    '<div id="aaCurBox">' + curSelHtml('aaCur', '[data-sp]') + '</div><div id="aaPrices"></div>' +
+    '<div class="row"><input class="inp" id="aaNote" maxlength="200" placeholder="ملاحظة عالمنتج (اختياري) — بتظهر للزبون قبل الشراء"></div>' + lab('لون الملاحظة') + '<input type="color" id="aaNoteColor" value="' + '#f5d76e' + '" style="width:70px;height:42px;padding:2px;background:#0a0a0a;border:1px solid #333;border-radius:10px;">' + imgField('aaImg', '', 240) +
     '<button class="btn" data-act="addaddon">إضافة باقة</button><div class="meta">إذا اللعبة إلها سيرفرات، اكتب سعر لكل سيرفر (اللي بتتركه فاضي بينتخطى). مثال العدّاد: 50 قطعة بـ 1$ → اكتب 50.</div></div>' + tree +
     '<div class="meta">⏸ إيقاف لعبة أو قسم بيوقف كل اللي تحته، و▶ تشغيل بيشغّل الكل. تعديل اسم سيرفر لازم تعدّل باقاته كمان.</div>';
 }
@@ -1735,9 +1724,9 @@ function renderAaPrices(){
   var cat = byId(D.categories, $('aaCat').value), g = cat ? byId(D.games, cat.game) : null;
   var sv = g && Array.isArray(g.servers) && g.servers.length ? g.servers : [''];
   var qty = $('aaKind').value === 'qty';
-  $('aaQtyBox').style.display = qty ? '' : 'none';
+  $('aaQtyBox').style.display = qty ? '' : 'none'; var cbx = $('aaCurBox'); if(cbx) cbx.style.display = qty ? 'none' : '';
   box.innerHTML = sv.map(function(s){
-    return '<div class="row">' + (s ? '<span>🌐 ' + esc(s) + '</span>' : '') + '<input class="inp" type="number" step="0.01" min="0" data-sp="' + esc(s) + '" placeholder="' + (qty ? 'كم وحدة بـ 1$ ؟' : 'السعر بالدولار') + (s ? ' (فاضي = تخطي)' : '') + '"></div>';
+    return '<div class="row">' + (s ? '<span>🌐 ' + esc(s) + '</span>' : '') + '<input class="inp" type="number" step="0.01" min="0" data-sp="' + esc(s) + '" placeholder="' + (qty ? 'كم وحدة بـ 1$ ؟' : 'السعر') + (s ? ' (فاضي = تخطي)' : '') + '"></div>';
   }).join('');
 }
 function toggleKindBox(){
@@ -1753,7 +1742,7 @@ function openEditor(key){
     h = lab('المصنّف') + '<select class="inp" id="edSection">' + eso + '</select>' + lab('الاسم') + '<input class="inp" id="edName" value="' + esc(g.name) + '">' + lab('السيرفرات (افصل بفاصلة، فاضي = بلا سيرفرات)') + '<input class="inp" id="edServers" value="' + esc((g.servers || []).join('، ')) + '">' + lab('الصورة') + imgField('edImg', safeUrl(g.img), 420);
   } else if(kind === 'offer'){
     var ofr = byId(D.offers, id); if(!ofr) return; title = '✏️ تعديل العرض';
-    h = lab('اسم العرض') + '<input class="inp" id="edName" maxlength="80" value="' + esc(ofr.name) + '">' + lab('السعر القديم ($)') + '<input class="inp" id="edOld" type="number" step="0.01" min="0" value="' + (Number(ofr.oldPrice || 0) / 100) + '">' + lab('السعر الجديد ($)') + '<input class="inp" id="edNew" type="number" step="0.01" min="0" value="' + (Number(ofr.price || 0) / 100) + '">' + lab('تاريخ انتهاء العرض (فاضي = بدون انتهاء)') + '<input class="inp" id="edEnd" type="date" value="' + esc(dstr(ofr.endsAt)) + '">' + lab('صورة العرض') + imgField('edImg', safeUrl(ofr.img), 600);
+    h = lab('اسم العرض') + '<input class="inp" id="edName" maxlength="80" value="' + esc(ofr.name) + '">' + lab('عملة الأسعار') + curSelHtml('edCurO', '#edOld,#edNew') + lab('السعر القديم') + '<input class="inp" id="edOld" type="number" step="0.01" min="0" value="' + (Number(ofr.oldPrice || 0) / 100) + '">' + lab('السعر الجديد') + '<input class="inp" id="edNew" type="number" step="0.01" min="0" value="' + (Number(ofr.price || 0) / 100) + '">' + lab('تاريخ انتهاء العرض (فاضي = بدون انتهاء)') + '<input class="inp" id="edEnd" type="date" value="' + esc(dstr(ofr.endsAt)) + '">' + lab('صورة العرض') + imgField('edImg', safeUrl(ofr.img), 600);
   } else if(kind === 'section'){
     var sx = byId(D.sections, id); if(!sx) return; title = '✏️ تعديل المصنّف';
     h = lab('الاسم') + '<input class="inp" id="edName" value="' + esc(sx.name) + '">' + lab('الصورة') + imgField('edImg', safeUrl(sx.img), 240);
@@ -1767,10 +1756,9 @@ function openEditor(key){
     var qty = a.kind === 'qty';
     h = lab('الاسم') + '<input class="inp" id="edName" value="' + esc(a.name) + '">' +
       lab('نوع الباقة') + '<select class="inp" id="edKind"><option value="fixed"' + (qty ? '' : ' selected') + '>سعر ثابت</option><option value="qty"' + (qty ? ' selected' : '') + '>بالعدّاد (الزبون بيكتب الكمية)</option></select>' +
-      '<div class="kf">' + lab('السعر بالدولار') + '<input class="inp" id="edPrice" type="number" step="0.01" min="0" value="' + (a.price ? (a.price / 100).toFixed(2) : '') + '">' + lab('السعر قبل الخصم (اختياري: بيظهر مشطوب مع شارة «عرض»)') + '<input class="inp" id="edOld" type="number" step="0.01" min="0" value="' + (a.oldPrice ? (a.oldPrice / 100).toFixed(2) : '') + '"></div>' +
+      '<div class="kf">' + lab('عملة السعر') + curSelHtml('edCur', '#edPrice,#edOld') + lab('السعر') + '<input class="inp" id="edPrice" type="number" step="0.01" min="0" value="' + (a.price ? (a.price / 100).toFixed(2) : '') + '">' + lab('السعر قبل الخصم (اختياري: بيظهر مشطوب مع شارة «عرض»)') + '<input class="inp" id="edOld" type="number" step="0.01" min="0" value="' + (a.oldPrice ? (a.oldPrice / 100).toFixed(2) : '') + '"></div>' +
       '<div class="kq">' + lab('كم وحدة بـ 1$ ؟') + '<input class="inp" id="edPer" type="number" min="1" value="' + esc(a.perUsd || '') + '">' + lab('أقل كمية / أكبر كمية') + '<div class="row"><input class="inp" id="edMin" type="number" min="1" value="' + esc(a.min || 1) + '"><input class="inp" id="edMax" type="number" min="1" value="' + esc(a.max || 100000) + '"></div>' + lab('اسم الوحدة') + '<input class="inp" id="edUnit" maxlength="20" value="' + esc(a.unit || '') + '"></div>' +
       lab('السيرفر') + '<select class="inp" id="edServer"><option value="">كل السيرفرات</option>' + sv.map(function(s){ return '<option value="' + esc(s) + '"' + (s === a.server ? ' selected' : '') + '>' + esc(s) + '</option>'; }).join('') + '</select>' +
-      lab('المطلوب من الزبون') + '<select class="inp" id="edIdType">' + ID_OPTS.replace('value="' + (a.idType || 'id') + '"', 'value="' + (a.idType || 'id') + '" selected') + '</select>' +
       lab('ملاحظة (بتظهر للزبون)') + '<input class="inp" id="edNote" maxlength="200" value="' + esc(a.note || '') + '">' + lab('لون الملاحظة') + '<input type="color" id="edNoteColor" value="' + (colorOk(a.noteColor) ? a.noteColor : '#f5d76e') + '" style="width:70px;height:42px;padding:2px;background:#0a0a0a;border:1px solid #333;border-radius:10px;">' + lab('الصورة') + imgField('edImg', safeUrl(a.img), 240);
   } else return;
   openModal('<div class="modal-content"><h3>' + title + '</h3>' + h + '<div class="row" style="margin-top:14px;"><button class="btn" data-act="edsave" data-id="' + esc(key) + '">حفظ</button><button class="btn btn-outline" data-act="closemodal">إلغاء</button></div></div>');
@@ -1840,18 +1828,18 @@ var A = {
   admintab: function(id){ adminTab = id; renderAdmin(); },
   ordok: function(id){
     var o = byId(D.orders, id); if(!o || o.status !== 'pending') return;
-    db.collection('orders').doc(id).update({ status: 'approved' }).then(function(){ return adminDone('✅ تم'); }).catch(adminErr);
+    db.collection('orders').doc(id).update({ status: 'approved' }).then(function(){ pushSend('order', id); return adminDone('✅ تم'); }).catch(adminErr);
   },
   ordst: function(id, el){
     var o = byId(D.orders, id), st = el && el.dataset.st, n = o && ORD_NEXT[o.status];
     if(!o || !n || n[0] !== st) return;
-    db.collection('orders').doc(id).update({ status: st }).then(function(){ return adminDone('✅ ' + ST[st]); }).catch(adminErr);
+    db.collection('orders').doc(id).update({ status: st }).then(function(){ pushSend('order', id); return adminDone('✅ ' + ST[st]); }).catch(adminErr);
   },
   ordno: function(id){
     var o = byId(D.orders, id); if(!o || o.status === 'rejected' || o.status === 'delivered') return;
     var reason = prompt('سبب رفض الطلب (رح يظهر للزبون):', ''); if(reason === null) return;
     reason = reason.trim().slice(0, 200); if(!reason) return toast('اكتب سبب الرفض');
-    db.collection('orders').doc(id).update({ status: 'rejected', reason: reason }).then(function(){ return adminDone('تم رفض الطلب'); }).catch(adminErr);
+    db.collection('orders').doc(id).update({ status: 'rejected', reason: reason }).then(function(){ pushSend('order', id); return adminDone('تم رفض الطلب'); }).catch(adminErr);
   },
   deluser: function(id){
     var u = byId(D.users, id); if(!u) return;
@@ -1870,6 +1858,42 @@ var A = {
   aisend: function(){ aiSend(); },
   aimic: function(){ aiMic(); },
   wboffers: function(){ closeModal(); nav('offers'); },
+  orddel: function(id){
+    var o = byId(myOrders, id); if(!o || !ME) return;
+    if(o.status !== 'delivered' && o.status !== 'rejected') return;
+    if(!confirm('إخفاء هالطلب من قائمتك؟')) return;
+    hideOrderLocal(id);
+    myOrders = myOrders.filter(function(x){ return x.id !== id; }); drawOrders();
+    try { db.collection('orders').doc(id).update({ userHidden: true }).catch(function(){}); } catch(e){}
+  },
+  nbanner: function(){ var b = $('nBanner'); if(!b) return; b.classList.remove('show'); var g = b.dataset.go; if(g) nav(g); },
+  notifallow: function(){
+    closeModal(); initAudio();
+    try { if(window.AndroidApp && typeof window.AndroidApp.requestNotificationPermission === 'function'){ window.AndroidApp.requestNotificationPermission(); try { localStorage.setItem('zoon_nallow', '1'); } catch(e){} } } catch(e){}
+    try { if(window.Notification && Notification.permission === 'default'){ var r = Notification.requestPermission(); if(r && r.then) r.then(function(p){ toast(p === 'granted' ? '✅ تم تفعيل الإشعارات' : 'ما انفعلت الإشعارات'); }); } } catch(e){}
+  },
+  pfpass: function(){ pfSecureOpen('pass'); },
+  pfpasssend: function(){ pfMailSend('pass'); },
+  actclose: function(){ actClean(); closeModal(); if(auth && auth.currentUser) nav('home'); else showPage('login'); },
+  actsetpass: function(){
+    var p1 = $('actP1').value, p2 = $('actP2').value;
+    if(p1.length < 6) return toast('كلمة السر 6 أحرف عالأقل');
+    if(p1 !== p2) return toast('كلمتين السر مو متطابقتين');
+    auth.confirmPasswordReset(window.__actCode, p1).then(function(){
+      actBox('✅ تم تغيير كلمة المرور', '<div class="small" style="line-height:1.9;margin:8px 0 12px;">سجّل دخول بكلمة المرور الجديدة.</div>', actDoneBtn('تسجيل الدخول'));
+    }).catch(function(e){ toast(authMsg(e), 6000); });
+  },
+  actcuremail: function(){ var e = val('actCurEmail'); if(!/^\S+@\S+\.\S+$/.test(e)) return toast('اكتب ايميل صحيح'); actEmailLink(e); },
+  actsendnew: function(){
+    var u = auth.currentUser, ne = val('actNewEmail').toLowerCase();
+    if(!u) return toast('سجّل دخول أول');
+    if(!/^\S+@\S+\.\S+$/.test(ne)) return toast('اكتب ايميل صحيح');
+    if(ne === String(u.email || '').toLowerCase()) return toast('هاد نفس ايميلك الحالي');
+    toast('جاري الإرسال...');
+    u.verifyBeforeUpdateEmail(ne, { url: SITE_URL }).then(function(){
+      actBox('📩 تم إرسال رابط التأكيد', '<div class="small" style="line-height:1.9;margin:8px 0 12px;">بعتنا رابط على <b style="direction:ltr;display:inline-block;">' + esc(ne) + '</b><br>اضغطه حتى يتغيّر الايميل، وبعدها سجّل دخول بالايميل الجديد.<br>إذا ما لقيته شوف Spam.</div>', actDoneBtn());
+    }).catch(function(e){ toast(authMsg(e), 7000); });
+  },
   aispeak: function(id, el){ aiSpeak(el); },
   aichip: function(id){ aiAsk(AI_CHIPS[Number(id)]); },
   aidev: function(){ aiDevOpen(); },
@@ -1880,8 +1904,8 @@ var A = {
   pfccset: function(iso){ var c = CC_LIST.filter(function(x){ return x.iso === iso; })[0]; if(c && PF) PF.cc = c; pfOpen(true); },
   pfphotodel: function(){ pfSync(); if(PF) PF.photo = ''; pfOpen(true); },
   pfsave: function(){ pfSave(); },
-  pfemail: function(){ pfEmailOpen(); },
-  pfemailsend: function(){ pfEmailSend(); },
+  pfemail: function(){ pfSecureOpen('email'); },
+  pfemailsend: function(){ pfMailSend('email'); },
   pfemailback: function(){ pfOpen(true); },
   forgotmail: function(){
     if(needFb()) return;
@@ -1899,12 +1923,12 @@ var A = {
   },
   addoffer: function(){
     var n = val('ofName'); if(!n) return toast('اكتب اسم العرض');
-    var op = toCents(val('ofOld')), np = toCents(val('ofNew'));
+    var op = toCentsCur(val('ofOld'), curVal('ofCur')), np = toCentsCur(val('ofNew'), curVal('ofCur'));
     if(!(np > 0)) return toast('اكتب السعر الجديد');
     if(!(op > np)) return toast('السعر القديم لازم يكون أكبر من السعر الجديد');
     var ev = val('ofEnd'), end = ev ? endOfDay(ev) : 0;
     if(end && end < Date.now()) return toast('تاريخ الانتهاء لازم يكون بالمستقبل');
-    db.collection('offers').add({ name: n.slice(0, 80), oldPrice: op, price: np, endsAt: end, img: IMGS.ofImg || '', order: Date.now() }).then(function(){ return adminDone('✅ انضاف العرض', true); }).catch(adminErr);
+    db.collection('offers').add({ name: n.slice(0, 80), oldPrice: op, price: np, endsAt: end, img: IMGS.ofImg || '', order: Date.now() }).then(function(ref){ pushSend('offer', ref.id); return adminDone('✅ انضاف العرض', true); }).catch(adminErr);
   },
   deloffer: function(id){
     if(!confirm('حذف العرض؟')) return;
@@ -1950,7 +1974,7 @@ var A = {
   addaddon: function(){
     var c = $('aaCat').value, n = $('aaName').value.trim(), qty = $('aaKind').value === 'qty';
     if(!c) return toast('أضف قسم أول'); if(!n) return toast('اكتب اسم الباقة');
-    var t = $('aaIdType').value; if(!ID_TYPES[t]) t = 'id';
+    var t = 'phone';
     var base = { category: c, name: n, idType: t, note: $('aaNote').value.trim().slice(0, 200), noteColor: colorOk($('aaNoteColor').value) ? $('aaNoteColor').value : '', img: IMGS.aaImg || '', active: true, kind: qty ? 'qty' : 'fixed' };
     if(qty){
       base.min = Math.max(1, parseInt($('aaMin').value, 10) || 1);
@@ -1962,7 +1986,7 @@ var A = {
       var v = parseFloat(inp.value); if(!(v > 0)) return;
       var d = Object.assign({}, base);
       if(qty){ var per = Math.round(v); if(per < 1) return; d.perUsd = per; d.price = Math.max(1, Math.ceil(100 / per)); }
-      else d.price = toCents(v);
+      else d.price = toCentsCur(v, curVal('aaCur'));
       if(!(d.price > 0)) return;
       if(inp.dataset.sp) d.server = inp.dataset.sp;
       b.set(db.collection('addons').doc(), d); cnt++;
@@ -1981,7 +2005,7 @@ var A = {
     else if(kind === 'section'){ col = 'sections'; }
     else if(kind === 'offer'){
       col = 'offers';
-      var np = toCents(val('edNew')), op0 = toCents(val('edOld'));
+      var np = toCentsCur(val('edNew'), curVal('edCurO')), op0 = toCentsCur(val('edOld'), curVal('edCurO'));
       if(!(np > 0)) return toast('اكتب السعر الجديد');
       if(!(op0 > np)) return toast('السعر القديم لازم يكون أكبر من السعر الجديد');
       upd.price = np; upd.oldPrice = op0; var ev = val('edEnd'); upd.endsAt = ev ? endOfDay(ev) : 0; upd.name = name.slice(0, 80);
@@ -1989,14 +2013,14 @@ var A = {
     else if(kind === 'cat'){ col = 'categories'; upd.note = val('edNote').slice(0, 200); upd.noteColor = colorOk($('edNoteColor').value) ? $('edNoteColor').value : ''; }
     else if(kind === 'addon'){
       col = 'addons';
-      upd.idType = ID_TYPES[$('edIdType').value] ? $('edIdType').value : 'id'; upd.note = val('edNote').slice(0, 200); upd.noteColor = colorOk($('edNoteColor').value) ? $('edNoteColor').value : ''; upd.server = $('edServer').value;
+      upd.idType = 'phone'; upd.note = val('edNote').slice(0, 200); upd.noteColor = colorOk($('edNoteColor').value) ? $('edNoteColor').value : ''; upd.server = $('edServer').value;
       if($('edKind').value === 'qty'){
         var per = Math.round(parseFloat($('edPer').value)); if(!(per >= 1)) return toast('اكتب كم وحدة بـ 1$');
         var mn = Math.max(1, parseInt($('edMin').value, 10) || 1), mx = Math.max(mn, parseInt($('edMax').value, 10) || 100000);
         upd.kind = 'qty'; upd.perUsd = per; upd.min = mn; upd.max = mx; upd.unit = val('edUnit').slice(0, 20) || 'وحدة'; upd.price = Math.max(1, Math.ceil(100 / per)); upd.oldPrice = 0;
       } else {
-        var pr = toCents($('edPrice').value); if(!(pr > 0)) return toast('السعر لازم يكون أكبر من صفر');
-        upd.kind = 'fixed'; upd.price = pr; var op = toCents(val('edOld')); upd.oldPrice = (op > pr) ? op : 0;
+        var pr = toCentsCur($('edPrice').value, curVal('edCur')); if(!(pr > 0)) return toast('السعر لازم يكون أكبر من صفر');
+        upd.kind = 'fixed'; upd.price = pr; var op = toCentsCur(val('edOld'), curVal('edCur')); upd.oldPrice = (op > pr) ? op : 0;
       }
     } else return;
     if(IMGS.edImg !== undefined) upd.img = IMGS.edImg;
@@ -2138,6 +2162,185 @@ document.addEventListener('keydown', function(e){
   else if(id === 'admEmail' || id === 'admPass') admLogin();
 });
 window.addEventListener('hashchange', function(){ if(location.hash === ADMIN_HASH) openAdminGate(); });
+
+/* ===== إشعارات الموبايل الحقيقية (Firebase Messaging عبر التطبيق + Worker) ===== */
+var PUSH_URL = 'https://zoon-push.zoomahmd12.workers.dev';   // الصق هون رابط الـ Worker (push-worker.js) بعد ما تنشره
+function savePushToken(tok){
+  if(!tok || !db || !ME || !ME.uid) return;
+  db.collection('pushTokens').doc(tok).set({ uid: ME.uid, updatedAt: FV.serverTimestamp() }).catch(function(e){ console.error(e); });
+}
+function syncPushToken(){
+  try { if(window.AndroidApp && typeof window.AndroidApp.getFcmToken === 'function') savePushToken(window.AndroidApp.getFcmToken()); } catch(e){}
+}
+window.__nativeFcmToken = function(t){ savePushToken(t); };
+function pushSend(type, id){
+  var u = safeUrl(PUSH_URL); if(!u || !auth || !auth.currentUser) return;
+  auth.currentUser.getIdToken().then(function(t){
+    return fetch(u, { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify({ type: type, id: id, token: t }) });
+  }).catch(function(e){ console.error(e); });
+}
+
+/* ===== إدخال السعر بالدولار أو الليرة التركية أو الليرة السورية (بيتحوّل ويتخزّن بالدولار) ===== */
+function curSelHtml(id, sel){
+  return '<select class="inp" id="' + id + '" data-prev="USD" data-conv="' + sel + '">' +
+    ['USD', 'TRY', 'SYP'].map(function(c){ return '<option value="' + c + '">' + CUR[c][1] + ' ' + CUR[c][0] + '</option>'; }).join('') + '</select>' +
+    '<div class="small" style="margin:4px 0 8px;">اختر العملة اللي بتكتب فيها السعر، وبيتحوّل للدولار حسب أسعار الصرف المحفوظة.</div>';
+}
+function curVal(id){ var s = $(id); return s ? s.value : 'USD'; }
+function toCentsCur(v, c){
+  var n = parseFloat(v); if(!isFinite(n)) return NaN;
+  if(!c || c === 'USD') return Math.round(n * 100);
+  return Math.round(n / rate(c) * 100);
+}
+document.addEventListener('change', function(e){
+  var t = e.target; if(!t || !t.dataset || !t.dataset.conv) return;
+  var from = t.dataset.prev || 'USD', to = t.value; t.dataset.prev = to;
+  if(t.id === 'aaCur' && $('aaKind') && $('aaKind').value === 'qty') return;
+  document.querySelectorAll(t.dataset.conv).forEach(function(inp){
+    var n = parseFloat(inp.value); if(!isFinite(n) || inp.value === '') return;
+    var u = n / (from === 'USD' ? 1 : rate(from)), o = u * (to === 'USD' ? 1 : rate(to));
+    inp.value = String(to === 'SYP' ? Math.round(o) : Math.round(o * 100) / 100);
+  });
+});
+
+/* ===== صورة الزبون (أو أيقونة المتجر) بدل ☰ ===== */
+function updateMenuAvatar(){
+  var b = $('menuAvatar'); if(!b) return;
+  var src = safeUrl(ME && ME.photo) || 'icon-192.png';
+  var im = b.querySelector('img'); if(im && im.getAttribute('src') !== src) im.setAttribute('src', src);
+}
+
+/* ===== إخفاء الطلب المسلَّم/المرفوض من قائمة الزبون (✕) ===== */
+var HKEY = 'zoon_hidord_';
+function hiddenOrders(){ try { return JSON.parse(localStorage.getItem(HKEY + (ME ? ME.uid : '')) || '[]'); } catch(e){ return []; } }
+function hideOrderLocal(id){
+  var h = hiddenOrders(); if(h.indexOf(id) < 0) h.push(id);
+  try { localStorage.setItem(HKEY + ME.uid, JSON.stringify(h.slice(-300))); } catch(e){}
+}
+
+/* ===== إشعارات الزبون: عرض جديد + تغيّر حالة الطلب (بتشتغل والتطبيق مفتوح، وبتوصل أول ما يفتحه) ===== */
+var NKEY = 'zoon_nseen_', nUnsubO = null, nUnsubOf = null, nTimer = null;
+function nGet(k, d){ try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch(e){ return d; } }
+function nSet(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} }
+function nNative(title, body){
+  try { if(window.AndroidApp && typeof window.AndroidApp.notify === 'function'){ window.AndroidApp.notify(title, body); return; } } catch(e){}
+  try { if(window.Notification && Notification.permission === 'granted') new Notification(title, { body: body, icon: 'icon-192.png', tag: 'lamsa' }); } catch(e){}
+}
+function userAlert(title, body, go){
+  beep();
+  try { if(navigator.vibrate) navigator.vibrate([200, 100, 200]); } catch(e){}
+  var b = $('nBanner');
+  if(b){ b.innerHTML = '<b>' + esc(title) + '</b><span>' + esc(body) + '</span>'; b.dataset.go = go || ''; b.classList.add('show'); clearTimeout(nTimer); nTimer = setTimeout(function(){ b.classList.remove('show'); }, 7000); }
+  nNative('لمسة فن وإبداع — ' + title, body);
+}
+function stopUserWatch(){
+  if(nUnsubO){ try { nUnsubO(); } catch(e){} nUnsubO = null; }
+  if(nUnsubOf){ try { nUnsubOf(); } catch(e){} nUnsubOf = null; }
+}
+function startUserWatch(){
+  stopUserWatch();
+  if(!(db && ME && ME.uid) || isAdmin) return;
+  var key = NKEY + ME.uid;
+  var seen = nGet(key + '_o', null);
+  nUnsubO = db.collection('orders').where('userId', '==', ME.uid).onSnapshot(function(s){
+    var cur = {}, msgs = [];
+    s.docs.forEach(function(d){
+      var o = toObj(d), st = ST[o.status] ? o.status : 'pending'; cur[d.id] = st;
+      if(seen && seen[d.id] && seen[d.id] !== st) msgs.push({ o: o, st: st });
+    });
+    seen = cur; nSet(key + '_o', cur);
+    msgs.forEach(function(m){ userAlert('📦 تحديث على طلبك', (m.o.addonName || 'طلبك') + ' ← ' + ST[m.st] + (m.st === 'rejected' && m.o.reason ? ' (' + m.o.reason + ')' : ''), 'orders'); });
+    if(msgs.length && currentPage === 'orders') renderOrders();
+  }, function(e){ console.error(e); });
+  var lastOf = nGet(key + '_of', null);
+  nUnsubOf = db.collection('offers').onSnapshot(function(s){
+    var list = s.docs.map(toObj).filter(offerLive), mx = 0;
+    list.forEach(function(o){ mx = Math.max(mx, Number(o.order) || 0); });
+    if(lastOf === null){ lastOf = mx; nSet(key + '_of', mx); return; }
+    var fresh = list.filter(function(o){ return (Number(o.order) || 0) > lastOf; });
+    if(mx > lastOf){ lastOf = mx; nSet(key + '_of', mx); }
+    if(fresh.length){
+      userAlert('🎁 عرض جديد!', fresh[0].name + ' — ' + fmt(fresh[0].price) + (fresh.length > 1 ? ' (+' + (fresh.length - 1) + ' عروض كمان)' : ''), 'offers');
+      loadCatalog().then(function(){ if(currentPage === 'offers') renderOffers(); }).catch(function(){});
+    }
+  }, function(e){ console.error(e); });
+}
+function askNotifPerm(){
+  if(isAdmin || window.__zact) return;
+  var canWeb = !!window.Notification && Notification.permission === 'default';
+  var canNat = false;
+  try { if(window.AndroidApp && typeof window.AndroidApp.requestNotificationPermission === 'function'){ canNat = (typeof window.AndroidApp.notificationsEnabled === 'function') ? !window.AndroidApp.notificationsEnabled() : !localStorage.getItem('zoon_nallow'); } } catch(e){}
+  if(!canWeb && !canNat) return;      // مفعّلة أو مرفوضة من النظام: ما منزعجه
+  try { if(sessionStorage.getItem('zoon_nask')) return; sessionStorage.setItem('zoon_nask', '1'); } catch(e){}
+  setTimeout(function(){
+    if($('modalBox').classList.contains('show')) return;
+    openModal('<div class="modal-content" style="text-align:center;"><h3>🔔 فعّل الإشعارات</h3><p style="line-height:1.9;margin:10px 0 16px;">منبلّغك أول بأول لما ينزل عرض جديد، ولما تتغيّر حالة طلبك (مقبول، قيد التوصيل، تم التسليم).</p><button class="btn" data-act="notifallow">تفعيل الإشعارات</button><button class="btn btn-outline" style="margin-top:8px;" data-act="closemodal">لاحقاً</button></div>');
+  }, 1500);
+}
+
+/* ===== تغيير الايميل / كلمة السر: لازم رسالة تحقق على ايميل الحساب أول ===== */
+var SITE_URL = 'https://zoomahmd12-ai.github.io/zoon-store/';
+function pfSecureOpen(kind){
+  pfSync();
+  var em = (auth && auth.currentUser && auth.currentUser.email) || (ME && ME.email) || '', mail = kind === 'email';
+  openModal('<div class="modal-content" style="text-align:center;"><h3>' + (mail ? '✉️ تغيير الايميل' : '🔑 تغيير كلمة المرور') + '</h3>' +
+    '<div class="small" style="line-height:1.9;margin:10px 0 14px;">حتى نتأكد إنك صاحب الحساب، بنبعت رسالة تحقق على ايميل حسابك:<br><b style="direction:ltr;display:inline-block;">' + esc(em) + '</b><br>' +
+    (mail ? 'اضغط الرابط اللي بالرسالة، وبعدها بتكتب الايميل الجديد وبنبعتله رابط تأكيد كمان.' : 'اضغط الرابط اللي بالرسالة، وبتطلعلك صفحة تكتب فيها كلمة المرور الجديدة.') + '</div>' +
+    '<button class="btn" data-act="' + (mail ? 'pfemailsend' : 'pfpasssend') + '">إرسال رسالة التحقق</button>' +
+    '<button class="btn btn-outline" style="margin-top:6px;" data-act="pfemailback">رجوع</button></div>');
+}
+function pfMailSend(kind){
+  if(needFb() || !auth.currentUser) return;
+  var u = auth.currentUser, em = u.email; if(!em) return toast('ما في ايميل على هالحساب');
+  toast('جاري الإرسال...');
+  var p;
+  if(kind === 'pass') p = auth.sendPasswordResetEmail(em);
+  else { try { localStorage.setItem('zoon_ev_email', em); } catch(e){} p = auth.sendSignInLinkToEmail(em, { url: SITE_URL + '?zact=emailchange', handleCodeInApp: true }); }
+  p.then(function(){
+    openModal('<div class="modal-content" style="text-align:center;"><h3>📩 تم إرسال رسالة التحقق</h3><div class="small" style="line-height:1.9;margin:10px 0;">بعتنا الرسالة على <b style="direction:ltr;display:inline-block;">' + esc(em) + '</b><br>افتح الايميل واضغط الرابط وكمّل من الصفحة اللي بتفتح.<br>إذا ما لقيتها شوف مجلد الرسائل المزعجة (Spam).</div><button class="btn" data-act="closemodal">تمام</button></div>');
+  }).catch(function(e){
+    console.error(e);
+    toast(e && e.code === 'auth/operation-not-allowed' ? '❌ فعّل «Email link» من Firebase ← Authentication ← Sign-in method ← Email/Password' : authMsg(e), 8000);
+  });
+}
+
+/* ===== الصفحات اللي بتفتح من رابط الايميل ===== */
+function actClean(){ try { history.replaceState(null, '', location.pathname); } catch(e){} window.__zact = false; }
+function actBox(title, body, btns){ openModal('<div class="modal-content" style="text-align:center;"><h3>' + title + '</h3>' + body + (btns || '') + '</div>'); }
+function actDoneBtn(t){ return '<button class="btn" style="margin-top:10px;" data-act="actclose">' + (t || 'متابعة للمتجر') + '</button>'; }
+function actInp(id, type, ph){ return '<div class="form-group"><input class="inp" id="' + id + '" type="' + type + '" style="direction:ltr;" autocomplete="off" placeholder="' + ph + '"></div>'; }
+function actEmailLink(email){
+  auth.signInWithEmailLink(email, location.href).then(function(){
+    try { localStorage.removeItem('zoon_ev_email'); } catch(e){}
+    actBox('✅ تم التحقق من ايميلك', '<div class="small" style="line-height:1.9;margin:8px 0 12px;">اكتب الايميل الجديد، وبنبعتله رابط تأكيد. ما بيتغيّر ايميلك إلا بعد ما تضغط الرابط.</div>' + actInp('actNewEmail', 'email', 'الايميل الجديد'), '<button class="btn" data-act="actsendnew">إرسال رابط التأكيد للايميل الجديد</button>');
+  }).catch(function(e){ actBox('⚠️ تعذر التحقق', '<div class="small" style="line-height:1.9;margin:8px 0 12px;">' + esc(authMsg(e).replace('❌ ', '')) + '<br>اطلب رسالة جديدة وجرّب مرة تانية.</div>', actDoneBtn()); });
+}
+function handleActionLink(){
+  if(!auth) return;
+  var q, mode, code, isLink = false;
+  try { q = new URLSearchParams(location.search); mode = q.get('mode'); code = q.get('oobCode'); isLink = auth.isSignInWithEmailLink(location.href); } catch(e){ return; }
+  var rp = mode === 'resetPassword' && code, ce = mode === 'verifyAndChangeEmail' && code;
+  if(!rp && !ce && !isLink) return;
+  window.__zact = true; if(window.ZoonSplash) ZoonSplash.done(null);
+  if(rp){
+    actBox('⏳ لحظة...', '<div class="small">جاري التحقق من الرابط</div>');
+    auth.verifyPasswordResetCode(code).then(function(email){
+      window.__actCode = code;
+      actBox('🔑 كلمة مرور جديدة', '<div class="small" style="line-height:1.9;margin:8px 0 12px;">للحساب: <b style="direction:ltr;display:inline-block;">' + esc(email) + '</b></div>' + actInp('actP1', 'password', 'كلمة المرور الجديدة') + actInp('actP2', 'password', 'أعد كتابة كلمة المرور'), '<button class="btn" data-act="actsetpass">حفظ كلمة المرور</button>');
+    }).catch(function(){ actBox('⚠️ الرابط مو صالح', '<div class="small" style="line-height:1.9;margin:8px 0 12px;">الرابط منتهي أو انستخدم قبل. اطلب رسالة جديدة وجرّب مرة تانية.</div>', actDoneBtn()); });
+  } else if(ce){
+    actBox('⏳ لحظة...', '<div class="small">جاري تأكيد الايميل الجديد</div>');
+    auth.applyActionCode(code).then(function(){
+      auth.signOut().catch(function(){});
+      actBox('✅ تم تغيير الايميل', '<div class="small" style="line-height:1.9;margin:8px 0 12px;">سجّل دخول بالايميل الجديد.</div>', actDoneBtn('تسجيل الدخول'));
+    }).catch(function(){ actBox('⚠️ الرابط مو صالح', '<div class="small" style="line-height:1.9;margin:8px 0 12px;">الرابط منتهي أو انستخدم قبل.</div>', actDoneBtn()); });
+  } else {
+    var em = ''; try { em = localStorage.getItem('zoon_ev_email') || ''; } catch(e){}
+    if(em) actEmailLink(em);
+    else actBox('✉️ تأكيد الايميل', '<div class="small" style="line-height:1.9;margin:8px 0 12px;">اكتب ايميل حسابك الحالي</div>' + actInp('actCurEmail', 'email', 'ايميلك الحالي'), '<button class="btn" data-act="actcuremail">تأكيد</button>');
+  }
+}
+
 
 /* ================= المساعد الذكي (بيعرف كل شي عن المتجر) ================= */
 var AI_URL = '';   // رابط وسيط Cloudflare Worker للذكاء الاصطناعي الحقيقي (ملف ai-worker.js). فاضي = المساعد المحلي
@@ -2692,6 +2895,7 @@ if('serviceWorker' in navigator && /^https?:/.test(location.protocol)){
 /* WebView بدون جسر دخول جوجل الأصلي (تطبيق قديم): منخبّي الزر ويضل الايميل وكلمة السر */
 try{ if((window.AndroidApp || /; wv\)/.test(navigator.userAgent)) && !(window.AndroidApp && typeof window.AndroidApp.googleSignIn === 'function')){ var gst = document.createElement('style'); gst.textContent = '.gbtn,.gsep{display:none !important}'; document.head.appendChild(gst); } }catch(e){}
 applyBrandImages();
+handleActionLink();
 try{ history.replaceState({ z: 'root' }, ''); history.pushState({ z: 'app', v: curView() }, ''); histReady = true; }catch(e){}
 updateHeader();
 if(!auth){ showPage('login'); if(window.ZoonSplash) ZoonSplash.done(null); }
@@ -2740,6 +2944,6 @@ if(!auth){ showPage('login'); if(window.ZoonSplash) ZoonSplash.done(null); }
   scan();
 })();
 </script>
-<footer id="siteFooter" class="sitefooter"><div class="fcopy">© 2026 لمسة فن وابداع - Lamsa Art. جميع الحقوق محفوظة. يمنع النسخ بدون إذن.</div></footer>
+<footer id="siteFooter" class="sitefooter"></footer>
 </body>
 </html>
