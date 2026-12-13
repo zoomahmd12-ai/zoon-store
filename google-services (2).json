@@ -1,0 +1,39 @@
+{
+  "project_info": {
+    "project_number": "932699635612",
+    "project_id": "zoon-store",
+    "storage_bucket": "zoon-store.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:932699635612:android:d237f0e55225f40fab1259",
+        "android_client_info": {
+          "package_name": "com.lamsa.art"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "932699635612-kfov486f6g11p8m9234d9pnp0kf3ddm4.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBnK_rJeee4ev07tzXJSPTABcNuHa47-Mw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "932699635612-kfov486f6g11p8m9234d9pnp0kf3ddm4.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
