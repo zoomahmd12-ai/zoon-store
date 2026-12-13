@@ -225,7 +225,7 @@ jobs:
               private fun deliverToken() {
                   if (pushToken.isEmpty()) return
                   val q = JSONObject.quote(pushToken)
-                  js("window.__nativePushToken && window.__nativePushToken(" + q + ");window.dispatchEvent(new CustomEvent('nativePushToken',{detail:" + q + "}))")
+                  js("window.__nativeFcmToken && window.__nativeFcmToken(" + q + ");window.__nativePushToken && window.__nativePushToken(" + q + ")")
               }
 
               inner class Bridge {
@@ -233,6 +233,7 @@ jobs:
                   @JavascriptInterface fun stopListen() { runOnUiThread { recognizer?.stopListening() } }
                   @JavascriptInterface fun speak(text: String, lang: String) { runOnUiThread { doSpeak(text, lang) } }
                   @JavascriptInterface fun stopSpeak() { runOnUiThread { tts?.stop() } }
+                  @JavascriptInterface fun getFcmToken(): String { return pushToken }
                   @JavascriptInterface fun getPushToken(): String { return pushToken }
                   @JavascriptInterface fun googleSignIn() { runOnUiThread { startGoogle() } }
               }
