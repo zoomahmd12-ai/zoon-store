@@ -228,7 +228,23 @@ jobs:
                   js("window.__nativeFcmToken && window.__nativeFcmToken(" + q + ");window.__nativePushToken && window.__nativePushToken(" + q + ")")
               }
 
+              // إشعار محلي بيطلبه الموقع (تذكير السلة)
+              private fun showNote(title: String, body: String) {
+                  val nm = getSystemService(android.app.NotificationManager::class.java)
+                  if (android.os.Build.VERSION.SDK_INT >= 26) {
+                      nm.createNotificationChannel(android.app.NotificationChannel("store", "الإشعارات", android.app.NotificationManager.IMPORTANCE_HIGH))
+                  }
+                  val n = androidx.core.app.NotificationCompat.Builder(this, "store")
+                      .setSmallIcon(R.mipmap.ic_launcher)
+                      .setContentTitle(title)
+                      .setContentText(body)
+                      .setAutoCancel(true)
+                      .build()
+                  nm.notify(System.currentTimeMillis().toInt(), n)
+              }
+
               inner class Bridge {
+                  @JavascriptInterface fun notify(title: String, body: String) { runOnUiThread { showNote(title, body) } }
                   @JavascriptInterface fun listen(lang: String) { runOnUiThread { startListen(lang) } }
                   @JavascriptInterface fun stopListen() { runOnUiThread { recognizer?.stopListening() } }
                   @JavascriptInterface fun speak(text: String, lang: String) { runOnUiThread { doSpeak(text, lang) } }
