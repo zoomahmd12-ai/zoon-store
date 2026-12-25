@@ -405,7 +405,8 @@ jobs:
                       }
                   }
 
-                  web.loadUrl("https://zoomahmd12-ai.github.io/zoon-store/")
+                  // رقم متغير بآخر الرابط حتى ما يفتح نسخة قديمة مخزنة
+                  web.loadUrl("https://zoomahmd12-ai.github.io/zoon-store/?v=" + System.currentTimeMillis())
               }
 
               @Deprecated("Deprecated in Java")
